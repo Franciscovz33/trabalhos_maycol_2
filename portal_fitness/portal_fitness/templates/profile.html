@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Meu perfil{% endblock %}
+{% block content %}<section class="page-head"><span class="eyebrow">ÁREA DO USUÁRIO</span><h1>Meu perfil</h1><p>Seus dados de acesso e informações cadastrais.</p></section>
+<div class="profile-card"><img class="avatar" src="{{ url_for('static', filename=user.foto_perfil.replace('static/','')) }}" onerror="this.src='{{ url_for('static', filename='images/default_avatar.png') }}'"><div class="profile-details"><h2>{{ user.nome }}</h2><p>{{ user.email }}</p><span class="role-pill">{{ 'Administrador' if user.funcao == 'admin' else 'Usuário comum' }}</span><p class="muted">Cadastro: {{ user.data_cadastro }}</p><a class="btn primary" href="{{ url_for('edit_profile') }}">Editar perfil</a></div></div>
+{% endblock %}

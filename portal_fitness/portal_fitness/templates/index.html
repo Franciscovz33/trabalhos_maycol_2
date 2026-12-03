@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy">
+  <span class="eyebrow">SAÚDE & BEM-ESTAR</span>
+  <h1>Seu progresso começa<br><em>com você.</em></h1>
+  <p>Uma forma simples de acompanhar seus indicadores e manter o foco em uma vida mais ativa e saudável.</p>
+  <div class="hero-actions"><a class="btn primary" href="#calculadora">Calcular meu IMC</a>
+  {% if not user %}<a class="btn ghost" href="{{ url_for('register') }}">Criar minha conta</a>{% else %}<a class="btn ghost" href="{{ url_for('profile') }}">Meu perfil</a>{% endif %}</div>
+ </div>
+ <div class="hero-art"><div class="circle circle-one"></div><div class="circle circle-two"></div><div class="figure">🏃</div><div class="floating-card"><strong>+1</strong><span>passo por vez</span></div></div>
+</section>
+<section id="calculadora" class="calculator-section">
+ <div class="section-heading"><span class="eyebrow">FERRAMENTA GRATUITA</span><h2>Calculadora de IMC</h2><p>Informe seu peso e altura para obter uma estimativa do Índice de Massa Corporal.</p></div>
+ <div class="calculator-card">
+  <div class="calc-icon">⚖️</div>
+  <form method="post" action="{{ url_for('calculate_bmi') }}" class="calc-form">
+   <label>Peso <span>(quilogramas)</span><input name="peso" type="number" min="20" max="350" step="0.1" placeholder="Ex.: 70,5" required></label>
+   <label>Altura <span>(metros)</span><input name="altura" type="number" min="0.8" max="2.5" step="0.01" placeholder="Ex.: 1,75" required></label>
+   <button class="btn primary full" type="submit">Calcular IMC <span>→</span></button>
+  </form>
+  <p class="small-note">O IMC é um indicador geral e não substitui uma avaliação individual com profissional de saúde.</p>
+ </div>
+</section>
+<section class="info-grid">
+ <article><div class="mini-icon">📈</div><h3>Acompanhe sua evolução</h3><p>Use seus indicadores como referência e mantenha hábitos consistentes.</p></article>
+ <article><div class="mini-icon">💚</div><h3>Bem-estar em primeiro lugar</h3><p>Resultados saudáveis envolvem movimento, descanso e alimentação equilibrada.</p></article>
+ <article><div class="mini-icon">🎯</div><h3>Metas possíveis</h3><p>Pequenas mudanças sustentáveis podem fazer diferença ao longo do tempo.</p></article>
+</section>
+{% endblock %}

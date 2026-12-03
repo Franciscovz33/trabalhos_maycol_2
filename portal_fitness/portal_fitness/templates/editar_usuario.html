@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Editar perfil{% endblock %}
+{% block content %}<div class="auth-wrap"><section class="auth-card wide"><span class="eyebrow">CONFIGURAÇÕES</span><h1>Editar perfil</h1>
+<form method="post" enctype="multipart/form-data">
+ <label>Nome<input name="nome" value="{{ user.nome }}" required minlength="2"></label>
+ <label>E-mail<input type="email" name="email" value="{{ user.email }}" required></label>
+ <label>Nova senha <span>(deixe em branco para manter a atual)</span><div class="password-wrap"><input id="password" type="password" name="senha" minlength="8" placeholder="Nova senha"><button class="eye" type="button" data-toggle-password="password">◉</button></div></label>
+ <label>Alterar foto <input type="file" name="foto_perfil" accept=".png,.jpg,.jpeg,.webp"></label>
+ <button class="btn primary full">Salvar alterações</button>
+</form>
+<form method="post" action="{{ url_for('delete_own_account') }}" onsubmit="return confirm('Tem certeza de que deseja desativar sua conta?');" class="danger-zone"><h3>Desativar minha conta</h3><p>Sua conta será marcada como excluída e você sairá do sistema.</p><button class="btn danger">Desativar conta</button></form>
+</section></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Criar conta{% endblock %}
+{% block content %}<div class="auth-wrap"><section class="auth-card"><span class="eyebrow">COMECE AGORA</span><h1>Crie sua conta</h1><p>Faça parte da comunidade Portal Fitness.</p>
+<form method="post" enctype="multipart/form-data">
+ <label>Nome completo<input name="nome" value="{{ nome|default('') }}" placeholder="Seu nome" required minlength="2"></label>
+ <label>E-mail<input type="email" name="email" value="{{ email|default('') }}" placeholder="voce@email.com" required></label>
+ <label>Senha<div class="password-wrap"><input id="password" type="password" name="senha" minlength="8" placeholder="Mínimo de 8 caracteres" required><button class="eye" type="button" data-toggle-password="password">◉</button></div></label>
+ <label>Foto de perfil <span>(opcional)</span><input type="file" name="foto_perfil" accept=".png,.jpg,.jpeg,.webp"></label>
+ <button class="btn primary full">Criar conta</button>
+</form><p class="auth-bottom">Já tem uma conta? <a href="{{ url_for('login') }}">Entrar</a></p></section></div>{% endblock %}

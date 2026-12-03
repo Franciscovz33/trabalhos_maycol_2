@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Entrar{% endblock %}
+{% block content %}
+<div class="auth-wrap"><section class="auth-card"><span class="eyebrow">BEM-VINDO DE VOLTA</span><h1>Acesse sua conta</h1><p>Entre para acompanhar seu espaço no Portal Fitness.</p>
+<form method="post">
+ <label>E-mail<input type="email" name="email" value="{{ email|default('') }}" placeholder="voce@email.com" autocomplete="email" required></label>
+ <label>Senha<div class="password-wrap"><input id="password" type="password" name="senha" placeholder="Sua senha" autocomplete="current-password" required><button class="eye" type="button" data-toggle-password="password" aria-label="Exibir senha">◉</button></div></label>
+ <div id="caps-warning" class="caps-warning" aria-live="polite">⚠ Caps Lock está ativado</div>
+ <button class="btn primary full">Entrar</button>
+</form><p class="auth-bottom">Ainda não tem conta? <a href="{{ url_for('register') }}">Cadastre-se</a></p></section></div>
+{% endblock %}

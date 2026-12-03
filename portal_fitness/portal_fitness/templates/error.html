@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Erro {{ code }}{% endblock %}
+{% block content %}<div class="result-wrap"><section class="result-card"><span class="eyebrow">ERRO {{ code }}</span><h1>Ops!</h1><p>{{ message }}</p><a class="btn primary" href="{{ url_for('login') if code == 401 else url_for('index') }}">{{ 'Entrar' if code == 401 else 'Voltar ao início' }}</a></section></div>{% endblock %}
